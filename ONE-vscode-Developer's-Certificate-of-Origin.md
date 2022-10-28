@@ -45,6 +45,10 @@ COMMIT_MSG_FILE=$1
 NAME=$(git config user.name)
 EMAIL=$(git config user.email)
 
+if [[ $(git log --oneline HEAD ^upstream/main | wc -l) -gt 0 ]]; then
+  exit 0
+fi
+
 if ! grep "Signed-off-by:" ${COMMIT_MSG_FILE}; then
   echo -e "\n\nONE-vscode-DCO-1.0-Signed-off-by: $NAME <$EMAIL>" >> ${COMMIT_MSG_FILE}
 fi
